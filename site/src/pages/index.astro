@@ -180,7 +180,8 @@ const formAction = kitFormId ? `https://app.kit.com/forms/${kitFormId}/subscript
     font: inherit;
     font-size: 16px;
     padding: 12px 14px;
-    border: 1px solid rgba(231, 220, 198, 0.35);
+    /* 50% bone keeps the edge above 3:1 against both the field and the panel. */
+    border: 1px solid rgba(231, 220, 198, 0.5);
     background: var(--night);
     color: var(--bone);
   }
@@ -189,7 +190,8 @@ const formAction = kitFormId ? `https://app.kit.com/forms/${kitFormId}/subscript
     font-family: var(--display);
     font-size: 21px;
     padding: 9px 18px;
-    border: 1px solid var(--teal-deep);
+    /* The lighter teal edge keeps the button's outline visible (5.4:1) on the dark panel. */
+    border: 1px solid var(--teal);
     background: var(--teal-deep);
     color: var(--bone);
     cursor: pointer;

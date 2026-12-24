@@ -13,10 +13,13 @@ interface Props {
 const { title, description } = Astro.props;
 
 // Share image and tab icon are cut from the logo, so they follow it when the art is swapped.
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// The canonical link, og:url and og:image need the site's real address (SITE_URL), so they are
+// left out until it is set.
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site) : undefined;
 const share = await getImage({ src: logo, width: 1200, format: "jpg" });
 const icon = await getImage({ src: logo, width: 96, height: 96, fit: "cover", format: "png" });
-const shareUrl = new URL(share.src, Astro.site);
+const shareUrl = site ? new URL(share.src, site) : undefined;
 ---
 <!doctype html>
 <html lang="en">
@@ -27,14 +30,18 @@ const shareUrl = new URL(share.src, Astro.site);
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href={icon.src} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={shareUrl} />
-    <meta property="og:image:width" content={String(share.attributes.width)} />
-    <meta property="og:image:height" content={String(share.attributes.height)} />
-    <meta name="twitter:card" content="summary_large_image" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {shareUrl && (
+      <>
+        <meta property="og:image" content={shareUrl} />
+        <meta property="og:image:width" content={String(share.attributes.width)} />
+        <meta property="og:image:height" content={String(share.attributes.height)} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
   </head>
   <body>
     <slot />

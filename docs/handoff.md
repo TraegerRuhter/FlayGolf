@@ -77,6 +77,17 @@ Not tested against a real Kit form yet. The share image keeps the logo's
 proportions (1200 × 998), so some platforms crop it in previews; make a
 1200 × 630 version once the final art exists.
 
+## Changed after the December 2026 code review
+
+- The canonical link, `og:url` and share image are built from `SITE_URL`, and
+  left out until it is set. Set it in Cloudflare once flaygolf.com serves the
+  site
+- The email field and button edges now pass 3:1 contrast (3.95:1 and 5.4:1)
+- `site/public/_headers` adds a content security policy, no framing, and
+  other security headers; allow any new script, embed or form target there
+- `.gitignore` ignores every `.env*` file
+- The README says to pick `main` as the Cloudflare production branch
+
 ## Waiting on the owner
 
 - A Cloudflare Pages account connected to the repo

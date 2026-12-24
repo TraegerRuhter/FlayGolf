@@ -1,4 +1,6 @@
 node_modules/
 dist/
 .astro/
-.env
+# Any env file (.env, .env.local, .env.production, ...) can hold keys.
+.env*
+!.env.example
