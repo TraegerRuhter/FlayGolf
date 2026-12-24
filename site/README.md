@@ -38,9 +38,20 @@ other than a plain number stops the build with an error.
    - Output directory: `dist`
    - Environment variables: `NODE_VERSION` = `22.22.0`, and `PUBLIC_KIT_FORM_ID`
      once you have it
-3. Every push to `main` then redeploys the site automatically.
-4. To use flaygolf.com, add it under the project's **Custom domains** once
-   you've registered it.
+3. Under **Production branch**, choose `main`. Cloudflare picks the
+   repository's default branch, which may not be `main` yet. To check or
+   change it later: **Settings → Builds & deployments → Branch control**.
+4. Every push to `main` then redeploys the site automatically. Pushes to other
+   branches only make preview deployments.
+5. To use flaygolf.com, add it under the project's **Custom domains** once
+   you've registered it. When it loads the site, add the environment variable
+   `SITE_URL` = `https://flaygolf.com` and redeploy. That turns on the
+   canonical link and the link-preview image, which are left out until then so
+   they never point at an address that doesn't work.
+
+Security headers (no framing, a content security policy) are set in
+`public/_headers`. If you add a script, an embed or a new place for forms to
+post to (such as Stripe), allow it there too.
 
 ## Notes
 
